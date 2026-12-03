@@ -1,1 +1,1 @@
-PLACEHOLDER
+import './game-core.js';
