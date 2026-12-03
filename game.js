@@ -1,11 +1,13 @@
-/* CUBIA v6 loader */
+/* CUBIA v6 loader — base64 gzip chunks */
 async function boot() {
-  const n = 15;
+  const n = 11;
   const parts = [];
   for (let i = 0; i < n; i++) {
-    parts.push(await fetch(new URL('./p' + i + '.js.txt', import.meta.url)).then(r => r.text()));
+    parts.push(await fetch(new URL('./b' + i + '.txt', import.meta.url)).then(r => r.text()));
   }
-  let code = parts.join('');
+  const bin = Uint8Array.from(atob(parts.join('')), c => c.charCodeAt(0));
+  const stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
+  let code = new TextDecoder().decode(await new Response(stream).arrayBuffer());
   const base = import.meta.url.replace(/game\.js(\?.*)?$/, '');
   code = code
     .replaceAll("from './models.js'", "from '" + base + "models.js'")
