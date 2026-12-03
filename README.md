@@ -1,20 +1,24 @@
 # CUBIA — 3D Playground
 
-Browser-based 3D voxel playground with chunky cube characters.
+Browser-based 3D cube playground.
 
-**Engine v2** — custom lightweight physics, third-person camera, double jump, particles & sound.
+**Engine v3** — procedural worlds, power-ups, enemies, high scores, textured graphics.
 
 ## Play
 
-After enabling GitHub Pages:
-
 **https://krytoichel98.github.io/cubia-3d-playground/**
 
-Or clone and serve locally (needed because of ES modules):
+(Enable GitHub Pages: Settings → Pages → branch `main` → root)
+
+Local:
 
 ```bash
 npx serve .
 ```
+
+## Goal
+
+Collect all **gold cubes**. Avoid red enemies (they knock you back and steal a cube). Grab power-ups.
 
 ## Controls
 
@@ -23,34 +27,32 @@ npx serve .
 | WASD / Arrows | Move |
 | Shift | Sprint |
 | Space | Jump / Double jump |
-| Mouse | Look around |
-| Touch | Virtual joystick + jump button |
+| Mouse | Look |
+| E (menu) | Generate new world |
+| Touch | Joystick + jump |
 
-## Features (Engine v2)
+## Power-ups
 
-- **AABB physics** with proper collision resolution (walls, floors, ceilings)
-- **Coyote time** + **jump buffer** for responsive platforming feel
-- **Double jump**
-- **Third-person orbit camera** with smooth follow
-- **Sprint**, air control, friction-based movement
-- **Particle bursts** on collect
-- **Web Audio** SFX (jump, collect, land, win fanfare)
-- **Mobile touch controls** (joystick + jump)
-- Layered world: low blocks, mid platforms, towers, central plaza
-- Character faces movement direction + squash/stretch feedback
-- ACES tone mapping, soft shadows, hemisphere light
+| Color | Effect |
+|-------|--------|
+| Cyan octahedron | Speed boost |
+| Blue octahedron | Super jump |
+| Pink octahedron | Magnet (pulls gold) |
+
+## Features (v3)
+
+- Procedural world each run (blocks, platforms, towers, bridges)
+- Canvas-generated textures (grass, plastic blocks, brick walls, gold)
+- Gradient sky shader
+- Enemies that patrol in circles
+- Power-ups with timed effects
+- High score in `localStorage`
+- AABB physics, coyote time, jump buffer, double jump
+- Third-person camera, particles, Web Audio SFX
+- Mobile controls
 
 ## Tech
 
-- Three.js r160 (CDN)
-- Vanilla JS, no build step
-- Custom mini engine in `game.js`
-
-## GitHub Pages
-
-1. Repo **Settings → Pages**
-2. Source: Deploy from a branch
-3. Branch: `main` / root
-4. Save
+Three.js r160 · vanilla ES modules · no build step
 
 Made for the CUBIA universe.
