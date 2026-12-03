@@ -1,9 +1,9 @@
 /* CUBIA loader */
 async function boot() {
-  const n = 12;
+  const n = 3;
   const parts = [];
   for (let i = 0; i < n; i++) {
-    parts.push(await fetch(new URL('./v' + i + '.txt', import.meta.url)).then(r => r.text()));
+    parts.push(await fetch(new URL('./c' + i + '.txt', import.meta.url)).then(r => r.text()));
   }
   const bin = Uint8Array.from(atob(parts.join('')), c => c.charCodeAt(0));
   const stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
