@@ -1,46 +1,56 @@
 # CUBIA — 3D Playground
 
-🎮 Browser-based 3D voxel playground with chunky cube characters.
+Browser-based 3D voxel playground with chunky cube characters.
 
-Jump around, collect golden cubes, customize your avatar color.
+**Engine v2** — custom lightweight physics, third-person camera, double jump, particles & sound.
 
 ## Play
 
-Open the live version (after enabling GitHub Pages):
+After enabling GitHub Pages:
 
 **https://krytoichel98.github.io/cubia-3d-playground/**
 
-Or clone and open `index.html` via a local server.
+Or clone and serve locally (needed because of ES modules):
+
+```bash
+npx serve .
+```
 
 ## Controls
 
-| Key | Action |
-|-----|--------|
+| Input | Action |
+|-------|--------|
 | WASD / Arrows | Move |
-| Space | Jump |
+| Shift | Sprint |
+| Space | Jump / Double jump |
 | Mouse | Look around |
-| Click | Lock pointer |
+| Touch | Virtual joystick + jump button |
 
-## Features
+## Features (Engine v2)
 
-- Chunky plastic cube character (CUBIA style)
-- Color picker for your avatar
-- Collectible golden cubes
-- Platforms to jump on
-- Soft shadows & fog
-- Works on desktop (keyboard + mouse)
+- **AABB physics** with proper collision resolution (walls, floors, ceilings)
+- **Coyote time** + **jump buffer** for responsive platforming feel
+- **Double jump**
+- **Third-person orbit camera** with smooth follow
+- **Sprint**, air control, friction-based movement
+- **Particle bursts** on collect
+- **Web Audio** SFX (jump, collect, land, win fanfare)
+- **Mobile touch controls** (joystick + jump)
+- Layered world: low blocks, mid platforms, towers, central plaza
+- Character faces movement direction + squash/stretch feedback
+- ACES tone mapping, soft shadows, hemisphere light
 
 ## Tech
 
-- [Three.js](https://threejs.org/) r160
-- Vanilla JS (ES modules)
-- No build step required
+- Three.js r160 (CDN)
+- Vanilla JS, no build step
+- Custom mini engine in `game.js`
 
 ## GitHub Pages
 
-1. Go to repo **Settings → Pages**
+1. Repo **Settings → Pages**
 2. Source: Deploy from a branch
 3. Branch: `main` / root
-4. Save — site will be live in ~1 minute
+4. Save
 
-Made with ❤️ for the CUBIA universe.
+Made for the CUBIA universe.
