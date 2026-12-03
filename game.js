@@ -1,4 +1,4 @@
-/* CUBIA v6 plain-text chunk loader */
+/* CUBIA v6 loader */
 async function boot() {
   const n = 15;
   const parts = [];
