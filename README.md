@@ -1,58 +1,43 @@
-# CUBIA — 3D Playground
+# CUBIA — 3D Playground v6
 
-Browser-based 3D cube playground.
+Browser-based 3D cube playground with biomes, abilities, quests and progression.
 
-**Engine v3** — procedural worlds, power-ups, enemies, high scores, textured graphics.
+**Play:** https://krytoichel98.github.io/cubia-3d-playground/
 
-## Play
+## What's new in v6
 
-**https://krytoichel98.github.io/cubia-3d-playground/**
-
-(Enable GitHub Pages: Settings → Pages → branch `main` → root)
-
-Local:
-
-```bash
-npx serve .
-```
-
-## Goal
-
-Collect all **gold cubes**. Avoid red enemies (they knock you back and steal a cube). Grab power-ups.
+- **5 biomes**: Луга, Пустыня, Лёд, Лава, Ночь (unlock with progress points)
+- **Archetypes**: Обычный / Быстрый / Танк / Прыгун
+- **Abilities**: dash (Q / Shift), glide (hold jump in air), size-up, magnet, shield, speed, super-jump
+- **Quests** each run (collect fast, no damage, boss kill, secret, combo)
+- **Secrets**: hidden rooms + teleporters
+- **Progression**: points unlock biomes & archetypes (localStorage)
+- **Settings**: volume, sensitivity, postfx, quality
+- Boss can be damaged by dashing into them
+- Weather particles (snow / embers)
 
 ## Controls
 
 | Input | Action |
 |-------|--------|
 | WASD / Arrows | Move |
-| Shift | Sprint |
-| Space | Jump / Double jump |
+| Shift / Q | Dash (also sprint) |
+| Space | Jump / Double jump / Glide (hold in air) |
 | Mouse | Look |
-| E (menu) | Generate new world |
-| Touch | Joystick + jump |
+| Touch | Joystick + swipe look + jump / dash buttons |
 
-## Power-ups
+## Unlock costs (progress points)
 
-| Color | Effect |
-|-------|--------|
-| Cyan octahedron | Speed boost |
-| Blue octahedron | Super jump |
-| Pink octahedron | Magnet (pulls gold) |
-
-## Features (v3)
-
-- Procedural world each run (blocks, platforms, towers, bridges)
-- Canvas-generated textures (grass, plastic blocks, brick walls, gold)
-- Gradient sky shader
-- Enemies that patrol in circles
-- Power-ups with timed effects
-- High score in `localStorage`
-- AABB physics, coyote time, jump buffer, double jump
-- Third-person camera, particles, Web Audio SFX
-- Mobile controls
+| Unlock | Points |
+|--------|--------|
+| Desert | 50 |
+| Fast archetype | 80 |
+| Ice | 120 |
+| Tank | 150 |
+| Lava | 200 |
+| Jumper | 220 |
+| Night | 300 |
 
 ## Tech
 
-Three.js r160 · vanilla ES modules · no build step
-
-Made for the CUBIA universe.
+Three.js r160 · vanilla ES modules · EffectComposer postfx · no build step
