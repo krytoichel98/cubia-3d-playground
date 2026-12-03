@@ -6,109 +6,132 @@
   <title>CUBIA — 3D Playground</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { overflow: hidden; background: #0f0c29; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; touch-action: none; }
+    body { overflow: hidden; background: #0a0820; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; touch-action: none; }
     #game-container { width: 100vw; height: 100vh; position: relative; }
     canvas { display: block; }
 
     #ui { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
 
     #hud {
-      position: absolute; top: 16px; left: 16px;
-      color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.6);
-      font-size: 17px; line-height: 1.5; background: rgba(0,0,0,0.35);
-      padding: 12px 18px; border-radius: 14px; backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.08);
+      position: absolute; top: 14px; left: 14px;
+      color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+      font-size: 15px; line-height: 1.55;
+      background: rgba(8,6,24,0.55);
+      padding: 12px 16px; border-radius: 16px;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.1);
+      min-width: 160px;
     }
     #hud span { color: #ffd700; font-weight: 700; }
+    #hud .muted { color: #9aa0c0; font-weight: 500; }
+    #power-status {
+      margin-top: 6px; font-size: 13px; color: #7efccf;
+      min-height: 18px;
+    }
+
+    #highscore-badge {
+      position: absolute; top: 14px; right: 14px;
+      background: rgba(8,6,24,0.55); color: #ffd700;
+      padding: 10px 14px; border-radius: 14px;
+      font-size: 13px; backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,215,0,0.2);
+    }
 
     #instructions {
-      position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
-      background: rgba(0,0,0,0.55); color: #e0e0ff; padding: 10px 22px;
-      border-radius: 40px; font-size: 13px; text-align: center;
+      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: rgba(0,0,0,0.55); color: #d0d4f0; padding: 9px 18px;
+      border-radius: 40px; font-size: 12px; text-align: center;
       backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.06);
       white-space: nowrap;
     }
 
     #start-screen, #game-over {
       position: absolute; inset: 0;
-      background: linear-gradient(160deg, #0f0c29 0%, #302b63 45%, #24243e 100%);
+      background: linear-gradient(160deg, #0a0820 0%, #1a1440 40%, #2a1f55 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       pointer-events: auto; z-index: 20;
     }
-    #game-over { display: none; background: rgba(10,8,30,0.92); }
+    #game-over { display: none; background: rgba(6,4,20,0.94); }
 
     #start-screen h1 {
-      font-size: clamp(48px, 12vw, 80px); color: #ff6b6b;
-      text-shadow: 0 0 40px rgba(255,107,107,0.55), 0 4px 0 #c0392b;
-      margin-bottom: 6px; letter-spacing: 6px; font-weight: 800;
+      font-size: clamp(48px, 12vw, 84px); color: #ff6b6b;
+      text-shadow: 0 0 50px rgba(255,107,107,0.5), 0 4px 0 #b83227;
+      margin-bottom: 4px; letter-spacing: 8px; font-weight: 800;
     }
-    #start-screen .subtitle { color: #a0a0c0; margin-bottom: 28px; font-size: 16px; }
+    .subtitle { color: #a8aec8; margin-bottom: 10px; font-size: 15px; }
+    .best-time { color: #ffd700; font-size: 14px; margin-bottom: 22px; opacity: 0.9; }
 
-    #color-picker { display: flex; gap: 14px; margin-bottom: 28px; flex-wrap: wrap; justify-content: center; }
+    #color-picker { display: flex; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; justify-content: center; max-width: 320px; }
     .color-btn {
-      width: 42px; height: 42px; border-radius: 50%; border: 3px solid transparent;
-      cursor: pointer; transition: transform 0.18s, box-shadow 0.18s;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      width: 40px; height: 40px; border-radius: 50%; border: 3px solid transparent;
+      cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
     }
-    .color-btn:hover { transform: scale(1.12); }
+    .color-btn:hover { transform: scale(1.1); }
     .color-btn.selected {
-      border-color: #fff; transform: scale(1.22);
-      box-shadow: 0 0 0 3px rgba(255,255,255,0.25), 0 6px 16px rgba(0,0,0,0.4);
+      border-color: #fff; transform: scale(1.2);
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.2), 0 6px 16px rgba(0,0,0,0.4);
     }
 
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
     .btn {
-      border: none; padding: 15px 46px; font-size: 18px; border-radius: 50px;
-      cursor: pointer; font-weight: 700; transition: transform 0.15s, box-shadow 0.15s;
-      letter-spacing: 0.5px;
+      border: none; padding: 14px 36px; font-size: 16px; border-radius: 50px;
+      cursor: pointer; font-weight: 700; transition: transform 0.12s, box-shadow 0.12s;
     }
     .btn:hover { transform: scale(1.05); }
     .btn:active { transform: scale(0.97); }
-
     #start-btn {
       background: linear-gradient(135deg, #ff6b6b, #ee5a24);
-      color: white; box-shadow: 0 8px 28px rgba(255,107,107,0.45);
+      color: white; box-shadow: 0 8px 28px rgba(255,107,107,0.4);
     }
-    #start-btn:hover { box-shadow: 0 12px 36px rgba(255,107,107,0.6); }
-
+    #regen-btn {
+      background: rgba(255,255,255,0.1); color: #e0e4ff;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
     #restart-btn {
       background: linear-gradient(135deg, #4ecdc4, #2a9d8f);
-      color: #0f0c29; box-shadow: 0 8px 24px rgba(78,205,196,0.4);
+      color: #0a0820; box-shadow: 0 8px 24px rgba(78,205,196,0.35);
     }
 
-    #game-over h2 { color: #ffd700; font-size: 46px; margin-bottom: 12px; text-shadow: 0 0 30px rgba(255,215,0,0.4); }
-    #game-over p { color: #e0e0ff; font-size: 20px; margin-bottom: 28px; }
+    #game-over h2 { color: #ffd700; font-size: 44px; margin-bottom: 8px; text-shadow: 0 0 30px rgba(255,215,0,0.35); }
+    #game-over p { color: #d0d4f0; font-size: 18px; margin-bottom: 6px; }
+    #game-over .record { color: #7efccf; font-size: 15px; margin-bottom: 24px; min-height: 20px; }
 
-    /* Mobile controls */
-    #mobile-controls {
-      display: none; position: absolute; inset: 0; pointer-events: none; z-index: 15;
+    #legend {
+      margin-top: 18px; font-size: 12px; color: #8a90b0; text-align: center; line-height: 1.7;
+      max-width: 340px;
     }
+    #legend b { color: #c8cce8; }
+
+    #mobile-controls { display: none; position: absolute; inset: 0; pointer-events: none; z-index: 15; }
     .joystick-zone {
-      position: absolute; bottom: 30px; left: 30px;
-      width: 120px; height: 120px; pointer-events: auto;
+      position: absolute; bottom: 28px; left: 24px;
+      width: 118px; height: 118px; pointer-events: auto;
     }
     .joystick-base {
       width: 100%; height: 100%; border-radius: 50%;
-      background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.18);
       position: relative;
     }
     .joystick-knob {
-      width: 50px; height: 50px; border-radius: 50%;
-      background: rgba(255,255,255,0.45); position: absolute;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(255,255,255,0.4); position: absolute;
       top: 50%; left: 50%; transform: translate(-50%, -50%);
       pointer-events: none;
     }
     #jump-btn {
-      position: absolute; bottom: 40px; right: 40px;
-      width: 70px; height: 70px; border-radius: 50%;
-      background: rgba(255,107,107,0.7); border: 2px solid rgba(255,255,255,0.3);
-      color: white; font-size: 14px; font-weight: 700;
+      position: absolute; bottom: 36px; right: 36px;
+      width: 68px; height: 68px; border-radius: 50%;
+      background: rgba(255,107,107,0.75); border: 2px solid rgba(255,255,255,0.25);
+      color: white; font-size: 12px; font-weight: 700;
       pointer-events: auto; display: flex; align-items: center; justify-content: center;
       user-select: none;
     }
 
     @media (max-width: 768px), (pointer: coarse) {
       #mobile-controls { display: block; }
-      #instructions { font-size: 11px; padding: 8px 14px; }
+      #instructions { font-size: 10px; padding: 7px 12px; }
+      #legend { display: none; }
     }
   </style>
 </head>
@@ -116,10 +139,12 @@
   <div id="game-container">
     <div id="ui">
       <div id="hud">
-        Собрано: <span id="score">0</span> / <span id="total">12</span><br>
+        Кубы: <span id="score">0</span> / <span id="total">12</span><br>
         Время: <span id="timer">0.0</span>s
+        <div id="power-status"></div>
       </div>
-      <div id="instructions">WASD — ходьба · Shift — бег · Пробел — прыжок (x2) · Мышь — обзор</div>
+      <div id="highscore-badge">Рекорд: <span id="best-display">—</span></div>
+      <div id="instructions">WASD · Shift бег · Пробел прыжок×2 · Мышь обзор · E — новый мир</div>
     </div>
 
     <div id="mobile-controls">
@@ -131,7 +156,8 @@
 
     <div id="start-screen">
       <h1>CUBIA</h1>
-      <p class="subtitle">3D площадка с кубиками · собери все золотые кубы</p>
+      <p class="subtitle">Собери золотые кубы · избегай врагов · бери усиления</p>
+      <p class="best-time" id="menu-best">Лучшее время: —</p>
       <div id="color-picker">
         <div class="color-btn selected" style="background:#ff6b6b" data-color="#ff6b6b"></div>
         <div class="color-btn" style="background:#4ecdc4" data-color="#4ecdc4"></div>
@@ -142,13 +168,26 @@
         <div class="color-btn" style="background:#fd79a8" data-color="#fd79a8"></div>
         <div class="color-btn" style="background:#dfe6e9" data-color="#dfe6e9"></div>
       </div>
-      <button class="btn" id="start-btn">Играть</button>
+      <div class="btn-row">
+        <button class="btn" id="start-btn">Играть</button>
+        <button class="btn" id="regen-btn">Новый мир</button>
+      </div>
+      <div id="legend">
+        <b style="color:#ffd700">■</b> золото &nbsp;
+        <b style="color:#7efccf">■</b> скорость &nbsp;
+        <b style="color:#74b9ff">■</b> прыжок &nbsp;
+        <b style="color:#fd79a8">■</b> магнит &nbsp;
+        <b style="color:#ff7675">■</b> враг
+      </div>
     </div>
 
     <div id="game-over">
       <h2>Победа!</h2>
-      <p>Ты собрал все за <span id="final-time">0</span> секунд</p>
-      <button class="btn" id="restart-btn">Ещё раз</button>
+      <p>Время: <span id="final-time">0</span>s</p>
+      <p class="record" id="record-msg"></p>
+      <div class="btn-row">
+        <button class="btn" id="restart-btn">Ещё раз</button>
+      </div>
     </div>
   </div>
 
