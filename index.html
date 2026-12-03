@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>CUBIA - 3D Playground</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { overflow: hidden; background: #1a1a2e; font-family: 'Segoe UI', system-ui, sans-serif; }
+    #game-container { width: 100vw; height: 100vh; position: relative; }
+    canvas { display: block; }
+    #ui {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 10;
+    }
+    #hud {
+      position: absolute; top: 16px; left: 16px;
+      color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      font-size: 18px; line-height: 1.4;
+    }
+    #hud span { color: #ffd700; font-weight: bold; }
+    #instructions {
+      position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: rgba(0,0,0,0.6); color: #fff; padding: 12px 24px;
+      border-radius: 12px; font-size: 14px; text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    #start-screen {
+      position: absolute; inset: 0; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      pointer-events: auto; z-index: 20;
+    }
+    #start-screen h1 {
+      font-size: 72px; color: #ff6b6b; text-shadow: 0 4px 20px rgba(255,107,107,0.5);
+      margin-bottom: 8px; letter-spacing: 8px;
+    }
+    #start-screen p { color: #a0a0c0; margin-bottom: 32px; font-size: 18px; }
+    #start-btn {
+      background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+      color: white; border: none; padding: 16px 48px; font-size: 20px;
+      border-radius: 50px; cursor: pointer; font-weight: bold;
+      box-shadow: 0 8px 24px rgba(255,107,107,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    #start-btn:hover { transform: scale(1.05); box-shadow: 0 12px 32px rgba(255,107,107,0.6); }
+    #color-picker {
+      display: flex; gap: 12px; margin-bottom: 32px;
+    }
+    .color-btn {
+      width: 40px; height: 40px; border-radius: 50%; border: 3px solid transparent;
+      cursor: pointer; transition: transform 0.2s;
+    }
+    .color-btn.selected { border-color: #fff; transform: scale(1.2); }
+    #game-over {
+      position: absolute; inset: 0; background: rgba(0,0,0,0.8);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      pointer-events: auto; z-index: 20;
+    }
+    #game-over h2 { color: #ffd700; font-size: 48px; margin-bottom: 16px; }
+    #game-over p { color: #fff; font-size: 24px; margin-bottom: 24px; }
+    #restart-btn {
+      background: #4ecdc4; color: #1a1a2e; border: none; padding: 14px 40px;
+      font-size: 18px; border-radius: 50px; cursor: pointer; font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-container">
+    <div id="ui">
+      <div id="hud">
+        Собрано: <span id="score">0</span> / <span id="total">10</span><br>
+        Время: <span id="timer">0</span>s
+      </div>
+      <div id="instructions">WASD / Стрелки — движение · Пробел — прыжок · Мышь — обзор</div>
+    </div>
+    <div id="start-screen">
+      <h1>CUBIA</h1>
+      <p>3D площадка с кубиками</p>
+      <div id="color-picker">
+        <div class="color-btn selected" style="background:#ff6b6b" data-color="#ff6b6b"></div>
+        <div class="color-btn" style="background:#4ecdc4" data-color="#4ecdc4"></div>
+        <div class="color-btn" style="background:#45b7d1" data-color="#45b7d1"></div>
+        <div class="color-btn" style="background:#96ceb4" data-color="#96ceb4"></div>
+        <div class="color-btn" style="background:#ffeaa7" data-color="#ffeaa7"></div>
+        <div class="color-btn" style="background:#dfe6e9" data-color="#dfe6e9"></div>
+      </div>
+      <button id="start-btn">Играть</button>
+    </div>
+    <div id="game-over">
+      <h2>Победа!</h2>
+      <p>Ты собрал все за <span id="final-time">0</span> секунд</p>
+      <button id="restart-btn">Ещё раз</button>
+    </div>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
